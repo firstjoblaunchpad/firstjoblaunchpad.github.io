@@ -68,7 +68,7 @@ document.getElementById('nextBtn').onclick = function(){
   else { scoreAll(); }
 };
 
-var CONCRELE = /\d|(for example|for instance|last year|last month|last summer|once|i remember|at my|in high school|volunteer|intern)/i;
+var CONCRETE = /\d|(for example|for instance|last year|last month|last summer|once|i remember|at my|in high school|volunteer|intern)/i;
 var ACTIONS = /i (helped|handled|organized|organised|led|learned|learnt|worked|volunteered|managed|trained|fixed|cleaned|stocked|greeted|answered|created|checked|calmed|called|reported|asked|made|kept|showed|used|set up|took|told|explained|stayed|followed|apologized|listened|spoke)/i;
 var FILLER = /\b(kind of|sort of|stuff like that|i guess|idk|you know|whatever|kinda)\b/i;
 
@@ -79,7 +79,7 @@ function scoreOne(q, txt){
   if(n >= 45 && n <= 90){ pts += 1; hits.push('good length'); }
   else if(n > 90){ pts += 1; hits.push('plenty of detail'); misses.push({k:'tight', m:'tighten to your best 90 words so the ending lands'}); }
   else { misses.push({k:'len', m:'build this to 45-90 words. Right now it is ' + n}); }
-  if(CONCRELE.test(t)){ pts += 1; hits.push('a real example'); }
+  if(CONCRETE.test(t)){ pts += 1; hits.push('a real example'); }
   else { misses.push({k:'ex', m:'one real example from school, a job, volunteering, or a team'}); }
   if(ACTIONS.test(t)){ pts += 1; hits.push('action words'); }
   else { misses.push({k:'act', m:'start sentences with what you did, like "I helped..." or "I organized..."'}); }
