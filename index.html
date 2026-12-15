@@ -120,7 +120,8 @@
       <div class="score"><span id="scoreNum">0</span><small>/100 · <span id="band"></span></small></div>
       <div class="bar"><i id="barFill"></i></div>
       <b>Your fix list</b><ul id="fixes"></ul>
-      <p style="margin:14px 0 0"><a href="practice.html" style="color:#b35408;font-weight:700">Finish the full free practice →</a></p>
+      <p style="margin:14px 0 0"><a class="btn" href="practice.html">Finish the full free practice →</a></p>
+      <p style="margin:12px 0 0;font-size:13px;color:#5a6072">The score catches structure. A live session adds a real recruiter's mark-up of your answers, a resume pass and a one-page get-hired plan. <a href="#pricing" style="color:#b35408;font-weight:700">See pricing</a></p>
     </div>
   </div>
 </div></header>
@@ -138,12 +139,19 @@
 <section id="compare" style="padding-top:0"><div class="wrap">
   <div class="card compare">
     <h2 class="sec">See the difference one fix list makes</h2>
-    <p class="lede" style="margin-bottom:0">Same person, same question — “Tell me about yourself.” Tap to compare.</p>
+    <p class="lede" style="margin-bottom:0">Same question — “Tell me about yourself.” Pick a job, tap to compare.</p>
+    <div class="toggle" id="cTabs"><button class="on" type="button">Retail · food truck</button><button type="button">Warehouse · loading</button><button type="button">Office · front desk</button></div>
     <div class="toggle"><button id="b1" class="on" type="button">Before</button><button id="b2" type="button">After the fix list</button></div>
     <div class="answer" id="cAns"></div>
     <div class="vs bad" id="cScore"></div>
   </div>
 </div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="card" style="text-align:center;padding:34px 26px">
+    <h2 class="sec" style="margin-bottom:8px">The full practice is free</h2>
+    <p class="lede" style="margin:0 auto 18px">Six real questions for the job you want, an instant score, and a fix list. No account. Nothing you type leaves your browser.</p>
+    <a class="btn" href="practice.html">Start the free practice</a>
+  </div></div></section>
 
 <section id="who" style="padding-top:0"><div class="wrap">
   <h2 class="sec">Who this is for</h2>
@@ -230,14 +238,17 @@ document.getElementById('scoreBtn').addEventListener('click',function(){
  requestAnimationFrame(function(){document.getElementById('barFill').style.width=s+'%';});
  res.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
-var cData=[
- {t:'“Um, I\u2019m Jordan. I just graduated, I guess. I need a job for gas and stuff, and I\u2019m kind of good with people, maybe. I helped my uncle sometimes.”',s:'38/100 — first draft. Hedging, no example, leads with money.',c:'vs bad'},
- {t:'“I\u2019m Jordan, a recent high school graduate from Queens. Last summer I took orders and handled the register at my uncle\u2019s food truck, serving around 100 customers on busy weekends. I\u2019m friendly, reliable, and I stay calm when it\u2019s busy — which is exactly what this job needs.”',s:'74/100 — solid. Real example, specific detail, tied to the job.',c:'vs good'}];
-function cShow(i){document.getElementById('cAns').textContent=cData[i].t;var sc=document.getElementById('cScore');sc.textContent=cData[i].s;sc.className=cData[i].c;document.getElementById('b1').className=i?'':'on';document.getElementById('b2').className=i?'on':'';}
-cShow(0);
+var cEx=[
+ {n:'Retail · food truck',b:{t:'“Um, I\u2019m Jordan. I just graduated, I guess. I need a job for gas and stuff, and I\u2019m kind of good with people, maybe. I helped my uncle sometimes.”',s:'38/100 — first draft. Hedging, no example, leads with money.'},a:{t:'“I\u2019m Jordan, a recent high school graduate from Queens. Last summer I took orders and handled the register at my uncle\u2019s food truck, serving around 100 customers on busy weekends. I\u2019m friendly, reliable, and I stay calm when it\u2019s busy — which is exactly what this job needs.”',s:'74/100 — solid. Real example, specific detail, tied to the job.'}},
+ {n:'Warehouse · loading',b:{t:'“Hi, I\u2019m Marcus. I saw the posting online. I can lift heavy stuff and I always show up on time. I\u2019ve helped my family move a few times and I\u2019m strong. I just really need something steady right now.”',s:'41/100 — first draft. Vague experience, no specifics, leads with need.'},a:{t:'“I\u2019m Marcus. Last winter I loaded trucks for my cousin\u2019s moving company, 60 to 80 boxes a shift, and counted every piece twice before it went on the truck. I haven\u2019t missed a start time yet, and I\u2019d bring that same care to your warehouse floor.”',s:'76/100 — solid. Numbers, real experience, tied to the job.'}},
+ {n:'Office · front desk',b:{t:'“I\u2019m Brianna. I\u2019m organized and hardworking. I know Word and Excel. I took a computer class in school. I really want an office job because I\u2019m done with retail.”',s:'35/100 — first draft. All adjectives, no proof, negative framing.'},a:{t:'“I\u2019m Brianna, and I spent a year at the front desk of a dental office in the Bronx. I kept three providers\u2019 schedules running, answered about 40 patient calls a day in English and Spanish, and kept the filing backlog under two days. I\u2019d bring that same pace to your front desk.”',s:'78/100 — solid. Proof, numbers, tied to the role.'}}];
+var cX=0;
+function cShow(x,i){cX=x;var d=cEx[x][i?'a':'b'];document.getElementById('cAns').textContent=d.t;var sc=document.getElementById('cScore');sc.textContent=d.s;sc.className=i?'vs good':'vs bad';document.getElementById('b1').className=i?'':'on';document.getElementById('b2').className=i?'on':'';document.querySelectorAll('#cTabs button').forEach(function(b,j){b.className=j===x?'on':'';});}
+cShow(0,0);
 document.querySelectorAll('iframe[data-ph]').forEach(function(f){var ph=document.getElementById(f.dataset.ph);if(ph)f.addEventListener('load',function(){ph.style.display='none';});});
-document.getElementById('b1').addEventListener('click',function(){cShow(0);});
-document.getElementById('b2').addEventListener('click',function(){cShow(1);});
+document.getElementById('b1').addEventListener('click',function(){cShow(cX,0);});
+document.getElementById('b2').addEventListener('click',function(){cShow(cX,1);});
+document.querySelectorAll('#cTabs button').forEach(function(b,j){b.addEventListener('click',function(){cShow(j,0);});});
 </script>
 </body>
 </html>
