@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First Job Launchpad — Rehearse once. Get hired.</title>
-<meta name="description" content="AI mock interviews for first-jobbers, graded by a real recruiter. Free practice interview, flat pricing, no subscription.">
+<meta name="description" content="AI mock interviews for first-time job seekers, graded by a real recruiter. Free practice interview, flat pricing, no subscription.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -44,11 +44,24 @@
   .cta{background:var(--navy);border-radius:18px;color:#fff;padding:38px 34px}
   .cta h2{color:#fff}
   .cta p{color:#c8d0e8;max-width:640px}
-  .cta a.btn{display:inline-block;margin-top:20px;background:var(--gold);color:var(--navy);font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:16px}
+  a.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;padding:12px 24px;border-radius:999px;text-decoration:none;font-size:15px;text-align:center}
+  .cta a.btn{margin-top:20px}
+  .hero a.btn{margin:22px 0 0}
+  .plan a.btn{margin-top:auto;font-size:14px;padding:10px 20px}
   .cta .mail{color:#e8ecf8;font-weight:600}
   .fine{font-size:13px;color:#9aa0ab;margin-top:16px}
   footer{padding:30px 0 44px;border-top:1px solid #eceef2;margin-top:20px;font-size:13px;color:#8a8f98}
-  @media(max-width:720px){h1{font-size:34px}.steps,.plans{grid-template-columns:1fr}}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .chips span{border:1px solid #eceef2;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--navy2);background:#f7f8fb}
+  .form{display:grid;gap:14px;max-width:560px}
+  .form label{font-size:13px;font-weight:700;display:block;margin-bottom:4px}
+  .form input,.form select,.form textarea{width:100%;padding:10px 12px;border:1px solid #d7dbe2;border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+  .form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form .check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--gray);font-weight:400}
+  .form .check input{width:auto}
+  .form button.btn{border:0;cursor:pointer;justify-self:start}
+  .cta .fine{color:#c8d0e8}
+  @media(max-width:720px){h1{font-size:34px}.steps,.plans{grid-template-columns:1fr}.form .row{grid-template-columns:1fr}.hero a.btn{display:block;text-align:center}}
 </style>
 </head>
 <body>
@@ -61,7 +74,8 @@
   <div class="hero">
     <span class="kicker">For first jobs</span>
     <h1>First Job Launchpad</h1>
-    <p>AI mock interviews for first-jobbers, graded by a real recruiter. Unlimited practice, one honest fix list.</p>
+    <p>AI mock interviews for first-time job seekers, graded by a real recruiter. Start with a free session, get one honest fix list.</p>
+    <a class="btn" href="mailto:onaiforde@firstjoblaunchpad.com?subject=Free%20interview">Book your free interview</a>
     <figure class="banner">
       <img src="hero-image.png" alt="A young professional walking through a glowing doorway toward an interview desk">
       <figcaption>AI-generated illustration.</figcaption>
@@ -77,25 +91,56 @@
     </div>
   </section>
 
-  <section id="pricing">
+
+  <section id="who">
+    <h2>Who this is for</h2>
+    <p style="color:var(--gray);max-width:640px">Your first job could start anywhere. You'll rehearse the interview for the exact one you want, with the questions that job actually gets asked.</p>
+    <div class="chips">
+      <span>Retail &amp; fast food</span><span>Warehouse &amp; stocking</span><span>Airport &amp; airline</span><span>Office &amp; admin</span><span>Security</span><span>Seasonal &amp; part-time</span>
+    </div>
+  </section>
+
+    <section id="about">
+    <h2>Meet your recruiter</h2>
+    <p>Hi, I'm Onai Forde. I've spent 8+ years in HR, from recruiting at Worldwide Flight Services at JFK to HR Director at Hilton, plus stints at Swissport and Global Elite Group. I've screened hundreds of first-job applicants, so I know exactly what hiring managers listen for. Now I'm putting all of that on your side of the table.</p>
+  </section>
+
+<section id="pricing">
     <h2>Simple, flat, no subscription</h2>
     <div class="plans">
       <div class="plan"><div class="name">Practice</div><div class="price">Free</div>
-        <ul><li>One scored AI mock interview</li><li>Instant feedback</li></ul></div>
+        <ul><li>One scored AI mock interview</li><li>Instant feedback</li></ul><a class="btn" href="#book">Book free</a></div>
       <div class="plan hot"><div class="name">Starter</div><div class="price">$25</div>
-        <ul><li>Resume + mock + fix list</li></ul></div>
+        <ul><li>Resume + mock + fix list</li></ul><a class="btn" href="#book">Book Starter</a></div>
       <div class="plan"><div class="name">Launch</div><div class="price">$50</div>
-        <ul><li>Three mock interviews</li><li>Resume review</li><li>Application plan</li><li>Two-week check-in</li></ul></div>
+        <ul><li>Three mock interviews</li><li>Resume review</li><li>Application plan</li><li>Two-week check-in</li></ul><a class="btn" href="#book">Book Launch</a></div>
     </div>
   </section>
 
   <section id="book">
     <div class="cta">
-      <h2>Book your free interview</h2>
-      <p>Email <span class="mail">onaiforde@firstjoblaunchpad.com</span> with the subject "Free interview" and tell me:
-      your name and best email or number; your age, grade or college year (or grad year); the first job you're targeting (retail, warehouse, airport, office, other); any past work, informal included; when you want to start; your biggest interview worry in one sentence; and how you heard about us.</p>
-      <a class="btn" href="mailto:onaiforde@firstjoblaunchpad.com?subject=Free%20interview">Book your free interview</a>
-      <div class="fine">Open to ages 18+. Sessions are virtual, take a phone or laptop, and run about 45 minutes.</div>
+      <h2>Book your interview</h2>
+      <p>Fill this out and I'll reply within a day with your session link. Takes a minute, no account needed.</p>
+      <form class="form" action="https://formsubmit.co/onaiforde@firstjoblaunchpad.com" method="POST">
+        <input type="hidden" name="_subject" value="New mock interview booking from firstjoblaunchpad.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none">
+        <div class="row">
+          <div><label for="f-name">Name</label><input id="f-name" name="Name" required></div>
+          <div><label for="f-contact">Email or phone</label><input id="f-contact" name="Contact" required></div>
+        </div>
+        <div class="row">
+          <div><label for="f-pkg">Session</label><select id="f-pkg" name="Session"><option>Free interview</option><option>Starter ($25)</option><option>Launch ($50)</option></select></div>
+          <div><label for="f-status">Where you are</label><select id="f-status" name="Status"><option>High school</option><option>College</option><option>Recent grad</option><option>Not in school</option></select></div>
+        </div>
+        <div><label for="f-target">The first job you're targeting</label><input id="f-target" name="Target job" placeholder="e.g. JFK airport, Target, warehouse"></div>
+        <div><label for="f-when">When do you want to start work?</label><input id="f-when" name="When" placeholder="e.g. as soon as possible"></div>
+        <label class="check"><input type="checkbox" name="18 or older" value="Yes" required> I'm 18 or older (required)</label>
+        <div><label for="f-worry">Biggest interview worry, one sentence (optional)</label><input id="f-worry" name="Worry"></div>
+        <button type="submit" class="btn">Send my booking</button>
+      </form>
+      <div class="fine">Sessions are virtual, take a phone or laptop, and run about 45 minutes. Open to ages 18+. Prefer email? Write onaiforde@firstjoblaunchpad.com.</div>
     </div>
   </section>
 
