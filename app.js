@@ -72,17 +72,17 @@ var CONCRETE = /\d|(for example|for instance|last year|last month|last summer|on
 var ACTIONS = /i (helped|handled|organized|organised|led|learned|learnt|worked|volunteered|managed|trained|fixed|cleaned|stocked|greeted|answered|created|checked|calmed|called|reported|asked|made|kept|showed|used|set up|took|told|explained|stayed|followed|apologized|listened|spoke)/i;
 var FILLER = /\b(kind of|sort of|stuff like that|i guess|idk|you know|whatever|kinda)\b/i;
 
-function scoreOne(q, txt){
+function scoreOne(q, txt, idx){
   var t = txt.toLowerCase();
   var n = words(txt);
   var pts = 0, hits = [], misses = [];
   if(n >= 45 && n <= 90){ pts += 1; hits.push('good length'); }
-  else if(n > 90){ pts += 1; hits.push('plenty of detail'); misses.push({k:'tight', m:'tighten to your best 90 words so the ending lands'}); }
-  else { misses.push({k:'len', m:'build this to 45-90 words. Right now it is ' + n}); }
+  else if(n > 90){ pts += 1; hits.push('plenty of detail'); misses.push({k:'tight', m: missMsg('tight', idx)}); }
+  else { misses.push({k:'len', m: missMsg('len', idx) + ' ' + n}); }
   if(CONCRETE.test(t)){ pts += 1; hits.push('a real example'); }
-  else { misses.push({k:'ex', m:'one real example from school, a job, volunteering, or a team'}); }
+  else { misses.push({k:'ex', m: missMsg('ex', idx)}); }
   if(ACTIONS.test(t)){ pts += 1; hits.push('action words'); }
-  else { misses.push({k:'act', m:'start sentences with what you did, like "I helped..." or "I organized..."'}); }
+  else { misses.push({k:'act', m: missMsg('act', idx)}); }
   if(q.steps){
     var present = [], missing = [];
     q.steps.forEach(function(s){
@@ -91,7 +91,7 @@ function scoreOne(q, txt){
     if(present.length === q.steps.length){ pts += 2; }
     else if(present.length){ pts += 1; }
     if(present.length){ hits.push(present.join(', ')); }
-    if(missing.length){ misses.push({k:'step', m:'cover the steps for this one: ' + missing[0]}); }
+    if(missing.length){ var qt = QTYPE[idx] || 'about'; misses.push({k:'step', m: QTYPE_STEP[qt] + ': ' + missing.slice(0,2).join(' then ')}); }
   } else {
     var kw = q.about.toLowerCase().split(/ and | or /);
     var covered = kw.some(function(k){ return t.indexOf(k.split(', ')[0]) > -1; });
@@ -100,7 +100,7 @@ function scoreOne(q, txt){
   }
   if(q.money){
     if(/(need the money|need money|paycheck|bills to pay|the pay\b|income)/.test(t)){
-      misses.unshift({k:'money', m:'lead with the skill or the setting, not needing the money'});
+      misses.unshift({k:'money', m: missMsg('money', idx)});
     } else {
       hits.push('strong reason, not just the paycheck');
     }
@@ -109,6 +109,57 @@ function scoreOne(q, txt){
   if(f){ pts -= 1; misses.push({k:'fill', m:'swap "' + f[0] + '" for a direct answer'}); }
   pts = Math.max(0, Math.min(6, pts));
   return {pts:pts, hits:hits, misses:misses};
+}
+
+var QTYPE = ['about','motivation','conflict','pressure','teamwork','safety'];
+
+var QTYPE_STEP = {
+  about: 'Keep it work and school focused, connected to the job. Missing',
+  motivation: 'Name the specific pull toward this role. Missing',
+  conflict: 'Stay calm, own it, fix it, follow up. Missing',
+  pressure: 'Prioritize, stay accurate, lean on the team. Missing',
+  teamwork: 'They want what you did, not just what happened. Missing',
+  safety: 'This one has a right direction. Missing'
+};
+
+var VAR = {
+  len: [
+    'build this to 45-90 words. Right now it is',
+    'give it some room, 45-90 words. Right now it is',
+    'flesh it out to 45-90 words. Right now it is'
+  ],
+  tight: [
+    'cut the setup and end on the result, 90 words max',
+    'trim to your strongest 90 words so the ending lands',
+    'tighten this down, your best 90 words beat a long answer'
+  ],
+  ex: [
+    'make it feel lived-in with one short real example',
+    'anchor it in one real moment: what happened, what you did, how it ended',
+    'one specific example would make it land, school or a shift counts'
+  ],
+  act: [
+    'make it stronger by leading with an action: "I noticed... then I..."',
+    'start with what you did: "I organized..." beats "I was responsible for..."',
+    'lead with the doing. What did you actually handle first?'
+  ],
+  money: [
+    'lead with the skill or the setting, not needing the money',
+    'keep the paycheck out of it, lead with what draws you to the work'
+  ],
+  fill: [
+    'swap that filler for a direct answer',
+    'cut it and say the thing straight'
+  ],
+  close: [
+    'end with where it landed or what you want next',
+    'finish on an outcome: what changed, what you want next'
+  ]
+};
+
+function missMsg(k, idx){
+  var pool = VAR[k];
+  return pool[idx % pool.length];
 }
 
 var FIX_LABELS = {
@@ -126,7 +177,7 @@ function scoreAll(){
   var qs = TRACKS[state.track];
   var total = 0, detail = [];
   qs.forEach(function(q, idx){
-    var s = scoreOne(q, state.answers[idx] || '');
+    var s = scoreOne(q, state.answers[idx] || '', idx);
     total += s.pts;
     detail.push({q:q, s:s, n:idx+1});
   });
