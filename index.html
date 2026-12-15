@@ -220,10 +220,9 @@ document.getElementById('scoreBtn').addEventListener('click',function(){
  s=Math.min(s,92);
  var band=s<50?'first draft':s<70?'getting there':s<85?'solid':'hire-ready';
  var res=document.getElementById('result');res.style.display='block';
- document.getElementById('band').textContent=band;
  document.getElementById('fixes').innerHTML=fixes.map(function(f){return '<li>'+f+'</li>';}).join('');
- var num=document.getElementById('scoreNum'),cur=0;
- var iv=setInterval(function(){cur+=2;if(cur>=s){cur=s;clearInterval(iv);}num.textContent=cur;},24);
+ var num=document.getElementById('scoreNum'),cur=0,bandEl=document.getElementById('band');
+ var iv=setInterval(function(){cur+=2;if(cur>=s){cur=s;clearInterval(iv);bandEl.textContent=band;}num.textContent=cur;},24);
  requestAnimationFrame(function(){document.getElementById('barFill').style.width=s+'%';});
  res.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
