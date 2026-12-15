@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free scored interview practice — First Job Launchpad</title>
+<meta name="description" content="A free scored mock interview you run yourself. Pick the job you want, answer real interview questions, get a score and a fix list instantly. No account, no email, nothing sent anywhere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1e2a55;--navy2:#2f3f7a;--gold:#e8b45a;--pink:#f8a8d8;--ink:#16181d;--gray:#555b66;--bg:#ffffff;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  header{padding:22px 0;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none;color:var(--ink)}
+  .logo .mark{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .tagline{font-size:13px;color:var(--gray);font-weight:600}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:14px}
+  .kicker::before{content:"";width:10px;height:10px;background:var(--pink);display:inline-block}
+  h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;font-weight:800}
+  .lede{margin-top:12px;font-size:17px;color:var(--gray);max-width:620px}
+  .fine{font-size:13px;color:#9aa0ab;margin-top:10px}
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .pills button{border:1px solid #eceef2;border-radius:999px;padding:12px 20px;font:inherit;font-size:15px;font-weight:700;color:var(--navy2);background:#f7f8fb;cursor:pointer}
+  .pills button:hover{border-color:var(--navy)}
+  .card{border:1px solid #eceef2;border-radius:14px;padding:22px;margin-top:22px}
+  .qnum{font-size:12px;font-weight:800;color:var(--navy2);letter-spacing:.08em}
+  .qtext{font-size:20px;font-weight:800;margin:8px 0 6px}
+  .qwhy{font-size:14px;color:var(--gray)}
+  textarea{width:100%;min-height:130px;padding:12px;border:1px solid #d7dbe2;border-radius:10px;font:inherit;font-size:15px;margin-top:14px;background:#fff;color:var(--ink);resize:vertical}
+  .row{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+  a.btn,button.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;padding:12px 24px;border-radius:999px;text-decoration:none;font-size:15px;text-align:center;border:0;cursor:pointer;font-family:inherit}
+  button.btn:disabled{opacity:.45;cursor:not-allowed}
+  .count{font-size:13px;color:#9aa0ab}
+  .bar{height:6px;background:#eceef2;border-radius:999px;margin-top:22px;overflow:hidden}
+  .bar span{display:block;height:100%;background:var(--navy);width:0;transition:width .3s}
+  .hidden{display:none}
+  .scorebox{text-align:center;padding:8px 0 0}
+  .score{font-size:64px;font-weight:800;letter-spacing:-.02em}
+  .verdict{font-size:18px;font-weight:700;margin-top:4px}
+  .verdict-sub{font-size:14px;color:var(--gray);margin-top:6px}
+  .fb{border-top:1px solid #eceef2;margin-top:18px;padding-top:16px;text-align:left}
+  .fb h3{font-size:15px;font-weight:800;margin-bottom:6px}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:2px}
+  .b-strong{background:#e5f4e8;color:#1c6b30}
+  .b-good{background:#fdf3dd;color:#8a6410}
+  .b-weak{background:#fbe4e4;color:#a33a3a}
+  .fb p{font-size:14px;color:var(--gray);margin:2px 0}
+  .fixlist{border-top:1px solid #eceef2;margin-top:18px;padding-top:16px;text-align:left}
+  .fixlist h3{font-size:16px;font-weight:800}
+  .fixlist ol{margin:10px 0 0 20px}
+  .fixlist li{font-size:14px;color:var(--ink);margin-bottom:8px}
+  .fixlist li b{color:var(--navy)}
+  .again{margin-top:22px}
+  @media(max-width:720px){h1{font-size:28px}.score{font-size:52px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html"><span class="mark">🚀</span> First Job Launchpad</a>
+    <div class="tagline">Rehearse once. Get hired.</div>
+  </header>
+
+  <div id="start">
+    <span class="kicker">Free practice, no sign-up</span>
+    <h1>Scored interview practice, run by you</h1>
+    <p class="lede">Pick the job you're going for, answer six real interview questions, and get your score plus a fix list right here in the browser. Nothing is sent anywhere and no account is needed.</p>
+    <div class="pills" id="pills"></div>
+    <p class="fine">Most people finish in about 5 minutes. Your answers never leave this page.</p>
+  </div>
+
+  <div id="quiz" class="hidden">
+    <div class="bar"><span id="barfill"></span></div>
+    <div class="card">
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="qwhy" id="qwhy"></div>
+      <textarea id="ans" placeholder="Type how you'd say it out loud, like you're talking to the interviewer. Full sentences beat one-liners."></textarea>
+      <div class="row">
+        <button class="btn" id="nextBtn" disabled>Next question</button>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="results" class="hidden">
+    <div class="card scorebox">
+      <div class="score" id="score">0</div>
+      <div class="verdict" id="verdict"></div>
+      <div class="verdict-sub" id="verdictSub"></div>
+    </div>
+    <div class="card fixlist">
+      <h3>Your 3 things to fix</h3>
+      <ol id="fixes"></ol>
+    </div>
+    <div id="detail"></div>
+    <div class="again">
+      <button class="btn" id="againBtn">Try it again</button>
+      <a class="btn" style="background:#f7f8fb;border:1px solid #eceef2" href="index.html#book">Ready for the real thing? Book a live session</a>
+    </div>
+  </div>
+</div>
+
+<script>
+var TRACKS = {
+  "Retail & fast food": [
+    {q:"Tell me about yourself.", why:"Almost every interview starts here. Keep it about work and school, not your whole life story.", about:"work and school, not hobbies"},
+    {q:"Why do you want to work in a store or restaurant like this one?", why:"Hiring managers want to hear you actually thought about the job.", about:"the job itself"},
+    {q:"A customer is upset because their order came out wrong. Walk me through what you'd do.", why:"They're checking how you act when someone is angry at you.", about:"staying calm and fixing it"},
+    {q:"It's rush hour and the line is out the door. How do you keep up?", why:"This tests whether you can work fast without falling apart.", about:"staying fast and calm"},
+    {q:"Tell me about a time you worked with someone difficult.", why:"Stores run on teamwork. Give one real example.", about:"a real example"},
+    {q:"What would you do if you saw a coworker breaking a safety rule?", why:"Safety questions have right answers. This is one.", about:"safety and speaking up"}
+  ],
+  "Warehouse & stocking": [
+    {q:"Tell me about yourself.", why:"Almost every interview starts here. Keep it about work and school, not your whole life story.", about:"work and school, not hobbies"},
+    {q:"Why do you want to do warehouse work?", why:"They want to know you understand it's physical, steady work.", about:"the work itself"},
+    {q:"You're told to unload a truck in two hours and you're behind schedule. What do you do?", why:"They're checking how you handle pressure and pace.", about:"prioritizing and asking for help"},
+    {q:"How do you stay safe around heavy boxes and moving equipment?", why:"Safety is the number one thing warehouse managers screen for.", about:"safe lifting and awareness"},
+    {q:"Tell me about a time you had to repeat a boring task without getting sloppy.", why:"Stocking and sorting are repetitive. They need reliability.", about:"a real example"},
+    {q:"You spot a damaged box leaking onto the floor. What do you do?", why:"Another safety-and-judgment check.", about:"reporting it and keeping people safe"}
+  ],
+  "Airport & airline": [
+    {q:"Tell me about yourself.", why:"Almost every interview starts here. Keep it about work and school, not your whole life story.", about:"work and school, not hobbies"},
+    {q:"Why do you want to work at the airport?", why:"Airports want people who actually want to be there.", about:"the airport environment"},
+    {q:"A passenger is angry about a delayed flight and takes it out on you. What do you do?", why:"De-escalation is the core skill for airport customer roles.", about:"staying calm and helping"},
+    {q:"How would you help a passenger who doesn't speak English?", why:"Airports are international. Patience and creativity matter.", about:"staying patient and communicating"},
+    {q:"Security is everyone's job at the airport. What does that mean to you?", why:"This is a screen for judgment and rule-following.", about:"following rules and reporting"},
+    {q:"Flights leave on a schedule. How do you make sure you're on time for every shift?", why:"Reliability is the trait they hire on.", about:"being reliably early"}
+  ],
+  "Office & admin": [
+    {q:"Tell me about yourself.", why:"Almost every interview starts here. Keep it about work and school, not your whole life story.", about:"work and school, not hobbies"},
+    {q:"Why do you want to work in an office or admin role?", why:"They want to hear you like organized, detail work.", about:"organized work"},
+    {q:"You're given three tasks with the same deadline. How do you decide what to do first?", why:"Prioritizing is the whole job in admin.", about:"prioritizing"},
+    {q:"How do you catch small mistakes in your work?", why:"Detail orientation is what admin hiring managers listen for.", about:"checking your work"},
+    {q:"Someone emails you confused about a form. How do you reply?", why:"They're checking that you write clearly and helpfully.", about:"clear, helpful replies"},
+    {q:"Tell me about a time you had to learn a new tool or program fast.", why:"Office tools change. Give one real example.", about:"a real example"}
+  ],
+  "Security (entry level)": [
+    {q:"Tell me about yourself.", why:"Almost every interview starts here. Keep it about work and school, not your whole life story.", about:"work and school, not hobbies"},
+    {q:"Why do you want to work in security?", why:"They screen for people who take the responsibility seriously.", about:"safety and responsibility"},
+    {q:"Someone without a badge asks you to let them in the back door. What do you do?", why:"There's one right answer here: the rules win.", about:"following the rules"},
+    {q:"You see someone acting suspicious in the lobby. What are your steps?", why:"They want a calm process, not heroics.", about:"observing and reporting"},
+    {q:"How do you stay alert on a long, quiet overnight shift?", why:"Overnights are real in security. They want honest tactics.", about:"staying alert"},
+    {q:"A visitor is upset about being turned away. How do you handle it?", why:"Calm and courteous, but the policy still stands.", about:"staying calm and firm"}
+  ]
+};
+
+var KEY_HINTS = [
+  /customer|people|help/i, /team|coworker|together/i, /fast|busy|quick|pace|pressure/i,
+  /safe|safety|careful/i, /organiz|detail|check|list/i, /learn|train|practice/i,
+  /calm|listen|patient/i, /manager|supervisor|lead/i, /time|schedule|early|reliable/i
+];
+
+var state = {track:null, i:0, answers:[], scores:[]};
+
+var pills = document.getElementById('pills');
+Object.keys(TRACKS).forEach(function(k){
+  var b = document.createElement('button');
+  b.textContent = k;
+  b.onclick = function(){ startQuiz(k); };
+  pills.appendChild(b);
+});
+
+function startQuiz(track){
+  state.track = track; state.i = 0; state.answers = []; state.scores = [];
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  showQ();
+}
+
+function showQ(){
+  var qs = TRACKS[state.track];
+  var q = qs[state.i];
+  document.getElementById('qnum').textContent = 'QUESTION ' + (state.i+1) + ' OF ' + qs.length + ' · ' + state.track.toUpperCase();
+  document.getElementById('qtext').textContent = q.q;
+  document.getElementById('qwhy').textContent = q.why;
+  var ta = document.getElementById('ans');
+  ta.value = state.answers[state.i] || '';
+  updateBtn();
+  document.getElementById('barfill').style.width = (state.i / qs.length * 100) + '%';
+  ta.focus();
+}
+
+function words(txt){ return txt.trim().split(/\s+/).filter(Boolean).length; }
+
+function updateBtn(){
+  var ok = words(document.getElementById('ans').value) >= 5;
+  var btn = document.getElementById('nextBtn');
+  btn.disabled = !ok;
+  btn.textContent = state.i === TRACKS[state.track].length - 1 ? 'Score my answers' : 'Next question';
+  var w = words(document.getElementById('ans').value);
+  document.getElementById('count').textContent = ok ? w + ' words' : 'at least a few words';
+}
+
+document.getElementById('ans').addEventListener('input', updateBtn);
+
+document.getElementById('nextBtn').onclick = function(){
+  state.answers[state.i] = document.getElementById('ans').value;
+  state.i++;
+  if(state.i < TRACKS[state.track].length){ showQ(); }
+  else { scoreAll(); }
+};
+
+function scoreOne(q, txt){
+  var t = txt.toLowerCase();
+  var n = words(txt);
+  var pts = 0, hits = [], misses = [];
+  if(n >= 35){ pts += 2; hits.push('enough detail'); }
+  else if(n >= 20){ pts += 1; hits.push('decent length'); }
+  else { misses.push('aim for three or four full sentences'); }
+  var concrete = /\d/.test(t) || /(for example|for instance|last year|last month|last summer|once|i remember|at my|in high school|volunteer)/.test(t);
+  if(concrete){ pts += 2; hits.push('a real example'); }
+  else { misses.push('a real example from school, a job, volunteering, or a team'); }
+  if(/i (helped|handled|organized|organised|led|learned|earnt|worked|volunteered|managed|trained|fixed|cleaned|stocked|greeted|answered|created|checked|calmed|called|reported|asked|made|kept|showed|used|set up|took|told|explained|stayed|followed)/.test(t)){ pts += 1; hits.push('action words'); }
+  else { misses.push('start sentences with what you did, like "I helped..." or "I organized..."'); }
+  var kw = q.about.toLowerCase().split(/ and | or /);
+  if(kw.some(function(k){ return t.indexOf(k.split(', ')[0]) > -1; })){ pts += 1; hits.push('answers what they asked'); }
+  else { misses.push('touch on ' + q.about); }
+  if(/(kind of|sort of|stuff like that|i guess|idk|you know|whatever)/.test(t)){ pts -= 1; misses.push('swap filler like "kind of" or "stuff like that" for a direct answer'); }
+  pts = Math.max(0, Math.min(6, pts));
+  return {pts:pts, hits:hits, misses:misses};
+}
+
+function scoreAll(){
+  var qs = TRACKS[state.track];
+  var total = 0, detail = [];
+  qs.forEach(function(q, idx){
+    var s = scoreOne(q, state.answers[idx]);
+    total += s.pts;
+    detail.push({q:q, s:s, n:idx+1});
+  });
+  var pct = Math.round(total / (qs.length * 6) * 100);
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('score').textContent = pct;
+  var v, vs;
+  if(pct >= 85){ v = 'Hire-ready practice round.'; vs = 'This reads like someone who walks in prepared. Keep this energy in the real one.'; }
+  else if(pct >= 70){ v = 'Solid. Two fixes away.'; vs = 'You sound believable. The fix list below closes the gap.'; }
+  else if(pct >= 50){ v = 'Good bones. Work the fix list.'; vs = 'The thinking is there; the details are not yet. Do it again with the fixes.'; }
+  else { v = 'First draft. Run it again.'; vs = 'Totally normal for a first pass. Read the fixes, then take it again, it scores instantly.'; }
+  document.getElementById('verdict').textContent = v;
+  document.getElementById('verdictSub').textContent = vs;
+
+  var fixes = detail.slice().sort(function(a,b){ return a.s.pts - b.s.pts; }).slice(0,3);
+  var ol = document.getElementById('fixe
+}
+document.getElementById('againBtn').onclick = function(){
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('start').classList.remove('hidden');
+  window.scrollTo(0, 0);
+};
+</script>
+</body>
+</html>
