@@ -202,14 +202,17 @@ function scoreAll(){
     });
   });
   var keys = Object.keys(agg).sort(function(a,b){ return agg[b].qs.length - agg[a].qs.length; });
-  var pad = ['ex','act','close'];
-  for(var p = 0; p < pad.length && keys.length < 3; p++){
-    if(keys.indexOf(pad[p]) === -1){ keys.push(pad[p]); agg[pad[p]] = {label: FIX_LABELS[pad[p]], qs: []}; }
-  }
   keys = keys.slice(0, 3);
   state.fixes = keys.map(function(k){ return agg[k]; });
+  var fh = document.getElementById('fixHead');
+  if(fh){ fh.textContent = keys.length ? ('Your ' + (keys.length === 1 ? '1 thing' : keys.length + ' things') + ' to fix') : 'Nothing to fix'; }
   var ol = document.getElementById('fixes');
   ol.innerHTML = '';
+  if(!keys.length){
+    var li0 = document.createElement('li');
+    li0.textContent = 'Every check passed on all six answers. Read them out loud once more, then walk into the interview.';
+    ol.appendChild(li0);
+  }
   keys.forEach(function(k){
     var li = document.createElement('li');
     var b = document.createElement('b');

@@ -1,7 +1,7 @@
 var QCHECKS = {
   "Retail & fast food": {
     0: {steps:[
-      {r:/(i'?m|i am)\s+(a|an)?\s*([a-z]+\s+){0,2}(student|senior|freshman|grad|high school|college)/i, n:"said who you are"},
+      {r:/(my name is|(i'?m|i am)\s+(a|an)?\s*([a-z0-9]+[,.\s]+){0,3}(student|senior|freshman|grad|high school|college|years? old))/i, n:"said who you are"},
       {r:/(school|class|stud(y|ies)|work(ed)?|job|volunteer|intern)/i, n:"tied it to work or school"},
       {r:/(this (job|store|restaurant|role|team)|here|retail|food|customer)/i, n:"connected it to this job"}
     ]},
@@ -32,7 +32,7 @@ var QCHECKS = {
   },
   "Warehouse & stocking": {
     0: {steps:[
-      {r:/(i'?m|i am)\s+(a|an)?\s*([a-z]+\s+){0,2}(student|senior|freshman|grad|high school|college)/i, n:"said who you are"},
+      {r:/(my name is|(i'?m|i am)\s+(a|an)?\s*([a-z0-9]+[,.\s]+){0,3}(student|senior|freshman|grad|high school|college|years? old))/i, n:"said who you are"},
       {r:/(school|class|stud(y|ies)|work(ed)?|job|volunteer|intern)/i, n:"tied it to work or school"},
       {r:/(this (job|role|kind of work)|here|warehouse|physical|hands)/i, n:"connected it to this job"}
     ]},
@@ -61,7 +61,7 @@ var QCHECKS = {
   },
   "Airport & airline": {
     0: {steps:[
-      {r:/(i'?m|i am)\s+(a|an)?\s*([a-z]+\s+){0,2}(student|senior|freshman|grad|high school|college)/i, n:"said who you are"},
+      {r:/(my name is|(i'?m|i am)\s+(a|an)?\s*([a-z0-9]+[,.\s]+){0,3}(student|senior|freshman|grad|high school|college|years? old))/i, n:"said who you are"},
       {r:/(school|class|stud(y|ies)|work(ed)?|job|volunteer|intern)/i, n:"tied it to work or school"},
       {r:/(this (job|role)|here|airport|travel|airline|people)/i, n:"connected it to this job"}
     ]},
@@ -90,7 +90,7 @@ var QCHECKS = {
   },
   "Office & admin": {
     0: {steps:[
-      {r:/(i'?m|i am)\s+(a|an)?\s*([a-z]+\s+){0,2}(student|senior|freshman|grad|high school|college)/i, n:"said who you are"},
+      {r:/(my name is|(i'?m|i am)\s+(a|an)?\s*([a-z0-9]+[,.\s]+){0,3}(student|senior|freshman|grad|high school|college|years? old))/i, n:"said who you are"},
       {r:/(school|class|stud(y|ies)|work(ed)?|job|volunteer|intern)/i, n:"tied it to work or school"},
       {r:/(this (job|role)|here|office|admin|organiz)/i, n:"connected it to this job"}
     ]},
@@ -117,7 +117,7 @@ var QCHECKS = {
   },
   "Security (entry level)": {
     0: {steps:[
-      {r:/(i'?m|i am)\s+(a|an)?\s*([a-z]+\s+){0,2}(student|senior|freshman|grad|high school|college)/i, n:"said who you are"},
+      {r:/(my name is|(i'?m|i am)\s+(a|an)?\s*([a-z0-9]+[,.\s]+){0,3}(student|senior|freshman|grad|high school|college|years? old))/i, n:"said who you are"},
       {r:/(school|class|stud(y|ies)|work(ed)?|job|volunteer|intern)/i, n:"tied it to work or school"},
       {r:/(this (job|role)|here|security|guard|safe)/i, n:"connected it to this job"}
     ]},
