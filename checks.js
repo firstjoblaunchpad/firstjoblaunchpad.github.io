@@ -11,7 +11,7 @@ var QCHECKS = {
     2: {steps:[
       {r:/(sorry|apolog)/i, n:"apologized first"},
       {r:/(listen|ask(ed)?|check|receipt|look(ed)? into|found out|what happened)/i, n:"got the facts"},
-      {r:/(fix|remake|replace|refund|correct|new one|make it right)/i, n:"fixed it"},
+      {r:/(fix|remake|remade|replace|refund|correct|new one|make it right)/i, n:"fixed it"},
       {r:/(manager|supervisor|escalate|loop(ed)? in|tell my)/i, n:"looped in a manager if it needed more"}
     ]},
     3: {steps:[
