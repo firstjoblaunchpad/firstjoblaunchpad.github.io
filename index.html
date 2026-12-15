@@ -15,7 +15,7 @@
   body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
   a{color:inherit}
   .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-  nav{position:sticky;top:0;z-index:20;background:rgba(10,22,51,.96);color:#fff;backdrop-filter:blur(8px)}
+  nav{position:sticky;top:0;z-index:20;background:#0a1633;color:#fff}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
   .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-.02em}
   .logo span{color:var(--orange)}
@@ -81,14 +81,17 @@
   details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
   summary{font-weight:700;cursor:pointer}
   details p{color:var(--mut);margin:10px 0 0}
-  .book{background:radial-gradient(700px 400px at 15% -10%,#27408f 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#e7edff;border-radius:28px;padding:40px 34px}
+  .book{background:radial-gradient(700px 400px at 100% 110%,#27408f 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#e7edff;border-radius:28px;padding:40px 34px}
   .book h2{color:#fff}
   .book .lede{color:#c8d4f5}
   .book .fine{color:#b9c8ec;font-size:13px;margin-top:16px}
-  footer{padding:36px 0 96px;color:var(--mut);font-size:14px}
+  .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fb0d8;font-size:14px;font-weight:600;background:rgba(255,255,255,.04);border-radius:16px;z-index:0}
+  .igbox{position:relative}
+  .ig .ph{background:#fff;color:#98a6c4}
+    footer{padding:36px 0 96px;color:var(--mut);font-size:14px}
   .sticky{display:none}
   @media(max-width:900px){.hero-grid,.grid3{grid-template-columns:1fr}.ig{grid-template-columns:1fr}.navlinks{display:none}.hero{padding:40px 0 52px}}
-  @media(max-width:640px){.sticky{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;text-align:center}footer{padding-bottom:110px}}
+  @media(max-width:640px){.sticky{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;text-align:center}footer{padding-bottom:150px}}
 </style>
 </head>
 <body>
@@ -163,9 +166,9 @@
   <h2 class="sec">From Instagram</h2>
   <p class="lede">Short clips on what it takes to land your first interview. Follow <a href="https://www.instagram.com/firstjoblaunchpad" style="color:var(--orange);font-weight:600">@firstjoblaunchpad</a> for new ones.</p>
   <div class="ig">
-    <div><iframe src="https://www.instagram.com/reel/Dg9PefxzRbS/embed" title="First Job Launchpad on Instagram" loading="lazy" scrolling="no" allowfullscreen></iframe>
+    <div class="igbox"><div class="ph" id="ph-ig1" style="min-height:640px">Loading reel…</div><iframe data-ph="ph-ig1" src="https://www.instagram.com/reel/Dg9PefxzRbS/embed" title="First Job Launchpad on Instagram" loading="lazy" scrolling="no" allowfullscreen></iframe>
     <a href="https://www.instagram.com/firstjoblaunchpad/reel/Dg9PefxzRbS/">Watch this clip on Instagram</a></div>
-    <div><iframe src="https://www.instagram.com/reel/Dg9L3TFB_rV/embed" title="First Job Launchpad on Instagram" loading="lazy" scrolling="no" allowfullscreen></iframe>
+    <div class="igbox"><div class="ph" id="ph-ig2" style="min-height:640px">Loading reel…</div><iframe data-ph="ph-ig2" src="https://www.instagram.com/reel/Dg9L3TFB_rV/embed" title="First Job Launchpad on Instagram" loading="lazy" scrolling="no" allowfullscreen></iframe>
     <a href="https://www.instagram.com/firstjoblaunchpad/reel/Dg9L3TFB_rV/">Watch this clip on Instagram</a></div>
   </div>
 </div></section>
@@ -194,8 +197,9 @@
 <section id="book" style="padding-top:0"><div class="wrap"><div class="book">
   <h2 class="sec">Book your interview</h2>
   <p class="lede">Fill this out and I'll reply within a day with available times. Takes about a minute.</p>
-  <div style="max-width:640px;margin:0 auto">
-    <iframe src="https://tally.so/embed/Z9d725?transparentBackground=1&amp;hideTitle=1&amp;alignLeft=1" width="100%" height="1250" frameborder="0" marginheight="0" marginwidth="0" title="Book your free interview" loading="lazy"></iframe>
+  <div style="max-width:640px;margin:0 auto;position:relative">
+    <div class="ph" id="ph-book" style="min-height:520px">Loading the booking form…</div>
+    <iframe src="https://tally.so/embed/Z9d725?transparentBackground=1&amp;hideTitle=1&amp;alignLeft=1" width="100%" height="1250" frameborder="0" marginheight="0" marginwidth="0" title="Book your free interview" loading="lazy" data-ph="ph-book" style="position:relative;z-index:1"></iframe>
   </div>
   <div class="fine">Sessions run on video or in person in NYC, whichever makes you most comfortable. About 45 minutes, phone or laptop for video. Live coaching sessions are for ages 18+. Under 18? The free practice is yours to use anytime — for a live session, have a parent or guardian email us. Prefer email? Write onaiforde@firstjoblaunchpad.com.</div>
 </div></div></section>
@@ -231,6 +235,7 @@ var cData=[
  {t:'“I\u2019m Jordan, a recent high school graduate from Queens. Last summer I took orders and handled the register at my uncle\u2019s food truck, serving around 100 customers on busy weekends. I\u2019m friendly, reliable, and I stay calm when it\u2019s busy — which is exactly what this job needs.”',s:'74/100 — solid. Real example, specific detail, tied to the job.',c:'vs good'}];
 function cShow(i){document.getElementById('cAns').textContent=cData[i].t;var sc=document.getElementById('cScore');sc.textContent=cData[i].s;sc.className=cData[i].c;document.getElementById('b1').className=i?'':'on';document.getElementById('b2').className=i?'on':'';}
 cShow(0);
+document.querySelectorAll('iframe[data-ph]').forEach(function(f){var ph=document.getElementById(f.dataset.ph);if(ph)f.addEventListener('load',function(){ph.style.display='none';});});
 document.getElementById('b1').addEventListener('click',function(){cShow(0);});
 document.getElementById('b2').addEventListener('click',function(){cShow(1);});
 </script>
