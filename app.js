@@ -23,6 +23,7 @@ Object.keys(TRACKS).forEach(function(k){
 
 function startQuiz(track){
   state.track = track; state.i = 0; state.answers = [];
+  var fs = document.getElementById('fixstrip'); if(fs){ fs.style.display = 'none'; }
   document.getElementById('start').classList.add('hidden');
   document.getElementById('results').classList.add('hidden');
   document.getElementById('quiz').classList.remove('hidden');
@@ -68,7 +69,7 @@ document.getElementById('nextBtn').onclick = function(){
   else { scoreAll(); }
 };
 
-var CONCRETE = /\d|(for example|for instance|last year|last month|last summer|once|i remember|at my|in high school|volunteer|intern)/i;
+var CONCRETE = /\d|(for example|for instance|last year|last month|last summer|once|i remember|at my|in high school|volunteer|intern|when i|one time|at the|during|there was|i had|i've helped|i've worked|my first|we had)/i;
 var ACTIONS = /i (helped|handled|organized|organised|led|learned|learnt|worked|volunteered|managed|trained|fixed|cleaned|stocked|greeted|answered|created|checked|calmed|called|reported|asked|made|kept|showed|used|set up|took|told|explained|stayed|followed|apologized|listened|spoke)/i;
 var FILLER = /\b(kind of|sort of|stuff like that|i guess|idk|you know|whatever|kinda)\b/i;
 
@@ -206,6 +207,7 @@ function scoreAll(){
     if(keys.indexOf(pad[p]) === -1){ keys.push(pad[p]); agg[pad[p]] = {label: FIX_LABELS[pad[p]], qs: []}; }
   }
   keys = keys.slice(0, 3);
+  state.fixes = keys.map(function(k){ return agg[k]; });
   var ol = document.getElementById('fixes');
   ol.innerHTML = '';
   keys.forEach(function(k){
@@ -258,6 +260,47 @@ function scoreAll(){
 
 document.getElementById('againBtn').onclick = function(){
   document.getElementById('results').classList.add('hidden');
-  document.getElementById('start').classList.remove('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  state.i = 0;
+  showFixStrip();
+  showQ();
   window.scrollTo(0, 0);
 };
+
+var fixstrip = document.createElement('div');
+fixstrip.id = 'fixstrip';
+fixstrip.className = 'card';
+fixstrip.style.display = 'none';
+(function(){
+  var quizEl = document.getElementById('quiz');
+  quizEl.insertBefore(fixstrip, quizEl.firstChild);
+})();
+function showFixStrip(){
+  if(!state.fixes || !state.fixes.length){ fixstrip.style.display = 'none'; return; }
+  fixstrip.innerHTML = '';
+  var h = document.createElement('h3');
+  h.textContent = 'Your fix list, right here while you retype';
+  h.style.fontSize = '15px';
+  fixstrip.appendChild(h);
+  var ol2 = document.createElement('ol');
+  state.fixes.forEach(function(f){
+    var li = document.createElement('li');
+    var b = document.createElement('b');
+    b.textContent = f.label + '.';
+    li.appendChild(b);
+    li.appendChild(document.createTextNode(f.qs.length ? ' Helps Q' + f.qs.join(', Q') + '.' : ' Helps every answer.'));
+    ol2.appendChild(li);
+  });
+  fixstrip.appendChild(ol2);
+  var sw = document.createElement('button');
+  sw.className = 'btn';
+  sw.style.cssText = 'background:#f7f8fb;color:#2f3f7a;border:1px solid #eceef2;margin-top:10px';
+  sw.textContent = 'Start a different job type instead';
+  sw.onclick = function(){
+    fixstrip.style.display = 'none';
+    document.getElementById('quiz').classList.add('hidden');
+    document.getElementById('start').classList.remove('hidden');
+  };
+  fixstrip.appendChild(sw);
+  fixstrip.style.display = 'block';
+}
